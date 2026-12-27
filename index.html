@@ -479,7 +479,7 @@
             <h3>Helvetia Digital Banking</h3>
             <p class="desc">
               A fictional Swiss digital bank, built full-stack. Customers open <strong>CHF and EUR accounts
-              with real Swiss IBAN generation</strong>, move money with atomic transfers recorded in an
+              with Swiss IBAN generation</strong>, move money with atomic transfers recorded in an
               <strong>immutable double-entry ledger</strong>, exchange currency, schedule standing orders and
               download statements — all behind JWT authentication, with anti-fraud rules watching every payment.
             </p>
@@ -492,20 +492,22 @@
               <li>Standing orders &amp; interest</li>
               <li>Anti-fraud rules on payments</li>
               <li>CSV statements, Angular dashboard</li>
-              <li>31 automated tests, CI on every push</li>
+              <li>32 automated tests, Testcontainers integration tests</li>
+              <li>JaCoCo coverage badges, CI on every push</li>
+              <li>Architecture diagram and ADRs on GitHub</li>
               <li>Docker, deployed on Render + Neon PostgreSQL</li>
             </ul>
             <div class="stack">
               <span class="chip">Java 21</span><span class="chip">Spring Boot</span><span class="chip">Angular</span>
               <span class="chip">PostgreSQL</span><span class="chip">Flyway</span><span class="chip">JWT</span>
-              <span class="chip">Docker</span><span class="chip">GitHub Actions</span>
+              <span class="chip">Docker</span><span class="chip">Testcontainers</span><span class="chip">GitHub Actions</span>
             </div>
             <div class="project-actions">
               <a class="btn btn-red" href="https://helvetia.davidepinna.dev" target="_blank" rel="noopener">
                 Live demo
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
               </a>
-              <a class="btn btn-ghost" href="https://api.davidepinna.dev/swagger-ui.html" target="_blank" rel="noopener">API docs</a>
+              <a class="btn btn-ghost" href="https://api.davidepinna.dev/swagger-ui/index.html" target="_blank" rel="noopener">API docs</a>
               <a class="btn btn-ghost" href="https://github.com/davidep994/helvetia-core-banking-api" target="_blank" rel="noopener">View code</a>
             </div>
             <p class="wake">
@@ -519,13 +521,13 @@
               <div class="win-bar"><i></i><i></i><i></i><span class="url">helvetia.davidepinna.dev</span></div>
               <div class="win-body">
                 <div class="bank-head">
-                  <div class="who">Good morning<b>Anna Keller</b></div>
-                  <div class="avatar">AK</div>
+                  <div class="who">Good morning<b>Anna Muster</b></div>
+                  <div class="avatar">AM</div>
                 </div>
                 <div class="balance">
                   <small>Total balance</small>
                   <div class="amt">CHF 12'480<span>.55</span></div>
-                  <div class="iban">CH93 0076 2011 6238 5295 7</div>
+                  <div class="iban">CH82 9999 9366 5566 2938 8</div>
                 </div>
                 <div class="acct-row">
                   <div class="acct"><small>CHF account</small><b>9'860.20</b><span class="delta">▲ interest credited</span></div>
@@ -625,7 +627,7 @@
     </div>
   </section>
 
-  <!-- SKILLS -->
+ <!-- SKILLS -->
   <section id="skills" style="padding-top:20px">
     <div class="wrap">
       <div class="sec-head reveal"><span class="sec-num">03</span><h2>Skills</h2></div>
@@ -661,7 +663,7 @@
             <li>Docker</li>
             <li>Git &amp; GitHub</li>
             <li>GitHub Actions CI</li>
-            <li>Render / Neon deployment</li>
+            <li>Render / Neon / Cloudflare</li>
           </ul>
         </div>
         <div class="skill-card reveal">
@@ -669,6 +671,8 @@
           <h3>Quality</h3>
           <ul>
             <li>JUnit &amp; Mockito</li>
+            <li>Testcontainers integration tests</li>
+            <li>JaCoCo coverage</li>
             <li>Swagger / OpenAPI</li>
             <li>JWT authentication</li>
             <li>Idempotency &amp; concurrency</li>
