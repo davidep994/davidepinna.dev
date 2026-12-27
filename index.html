@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Davide Pinna — Java & Spring Boot developer based in Zürich. Full-stack projects: Helvetia Digital Banking and Restaurant Reservation, live and open on GitHub." />
+<meta property="og:title" content="Davide Pinna — Java & Spring Boot Developer, Zürich" />
+<meta property="og:description" content="Complete, deployed full-stack projects built with Java 21, Spring Boot, Angular and PostgreSQL." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://davidepinna.dev" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e30613'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='white'/%3E%3C/svg%3E" />
+<title>Davide Pinna — Java &amp; Spring Boot Developer in Zürich</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d10;
+    --bg-2:#101318;
+    --panel:#14181f;
+    --panel-2:#191e27;
+    --line:#262c38;
+    --line-soft:#1d222d;
+    --text:#f4f5f7;
+    --muted:#a7aeba;
+    --faint:#767f8f;
+    --red:#e30613;
+    --red-bright:#ff2b36;
+    --red-soft:rgba(227,6,19,.12);
+    --green:#2fd08c;
+    --amber:#ffb224;
+    --radius:18px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--red);color:#fff}
+  a{color:inherit}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,13,16,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav-in{display:flex;align-items:center;gap:28px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:-.01em;min-height:44px}
+  .cross{width:26px;height:26px;border-radius:6px;background:var(--red);display:grid;place-items:center;flex:none}
+  .cross svg{display:block}
+  .brand small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:11px;color:var(--faint);letter-spacing:.04em;line-height:1.1}
+  .brand span{line-height:1.15}
+  nav.links{display:flex;gap:4px;margin-left:auto}
+  nav.links a{
+    text-decoration:none;color:var(--muted);font-size:15px;font-weight:600;
+    padding:10px 13px;border-radius:9px;min-height:44px;display:inline-flex;align-items:center;
+  }
+  nav.links a:hover{color:var(--text);background:var(--panel)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:48px;padding:12px 22px;border-radius:12px;text-decoration:none;
+    font-weight:700;font-size:16px;border:1px solid transparent;cursor:pointer;
+    transition:transform .15s ease,background .15s ease,border-color .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn:focus-visible,a:focus-visible{outline:2px solid var(--red-bright);outline-offset:3px}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:var(--red-bright)}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:#3a4254;background:var(--panel)}
+  .btn-sm{min-height:44px;padding:9px 17px;font-size:15px;border-radius:10px}
+  .nav .btn{margin-left:6px}
+  @media(max-width:760px){
+    nav.links{display:none}
+    .nav .btn{margin-left:auto}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:84px 0 72px;border-bottom:1px solid var(--line-soft);overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(720px 420px at 88% -10%,rgba(227,6,19,.16),transparent 62%),
+      radial-gradient(560px 380px at -12% 110%,rgba(70,90,140,.14),transparent 60%);
+  }
+  .hero-grid>*{min-width:0}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;font-family:"IBM Plex Mono",monospace;
+    font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 11px;background:rgba(20,24,31,.7);
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(47,208,140,.16);flex:none}
+  h1{
+    margin:26px 0 0;font-size:clamp(52px,7.4vw,88px);line-height:.98;font-weight:900;letter-spacing:-.035em;
+  }
+  h1 .role{display:block;color:var(--red-bright)}
+  .hero p.lead{margin:26px 0 0;font-size:clamp(18px,2.2vw,21px);line-height:1.62;color:var(--muted);max-width:36em}
+  .hero p.lead strong{color:var(--text);font-weight:700}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:13px;margin-top:34px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;color:var(--faint);font-size:14.5px;font-weight:600}
+  .hero-meta span{display:inline-flex;align-items:center;gap:8px}
+  .hero-meta svg{color:var(--red-bright);flex:none}
+
+  /* hero visual: code window */
+  .code-card{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:0 34px 70px rgba(0,0,0,.5);overflow:hidden;
+  }
+  .code-head{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line-soft)}
+  .code-head i{width:11px;height:11px;border-radius:50%;background:#2c333f;display:block}
+  .code-head i:first-child{background:var(--red)}
+  .code-head span{margin-left:8px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--faint)}
+  .code-body{padding:20px 22px 8px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.85;overflow-x:auto;white-space:pre;color:#c8d0dd}
+  .code-body .k{color:#ff6b73}.code-body .s{color:#ffd479}.code-body .c{color:#5f6a7c;font-style:italic}
+  .code-body .t{color:#7cc7ff}.code-body .n{color:#2fd08c}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-soft);margin-top:14px}
+  .hero-stats div{padding:16px 18px}
+  .hero-stats div+div{border-left:1px solid var(--line-soft)}
+  .hero-stats b{display:block;font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+  .hero-stats b em{font-style:normal;color:var(--red-bright)}
+  .hero-stats small{color:var(--faint);font-size:12.5px;font-weight:600;line-height:1.35;display:block;margin-top:3px}
+
+  /* ---------- sections ---------- */
+  section{padding:84px 0}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px}
+  .sec-num{font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:600;color:var(--red-bright)}
+  h2{margin:0;font-size:clamp(32px,4.4vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1.08}
+  .sec-sub{color:var(--muted);max-width:44em;margin:0 0 44px;font-size:18px}
+  .rule{height:1px;background:var(--line-soft);margin-bottom:44px}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .about-grid p{margin:0 0 18px;color:var(--muted);font-size:18px}
+  .about-grid p strong{color:var(--text)}
+  .journey{display:grid;gap:0}
+  .step{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--line-soft)}
+  .step:first-child{border-top:none;padding-top:4px}
+  .step .yr{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--red-bright);padding-top:4px}
+  .step h3{margin:0 0 4px;font-size:19px;font-weight:800;letter-spacing:-.01em}
+  .step p{margin:0;color:var(--muted);font-size:16px}
+
+  /* projects */
+  .project{
+    border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,var(--panel),var(--bg-2));
+    overflow:hidden;margin-bottom:34px;
+  }
+  .project-top{display:grid;grid-template-columns:1fr 1.05fr;gap:0}
+  .project-top>*{min-width:0}
+  .project-info{padding:40px 40px 36px}
+  .tag{
+    display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
+    letter-spacing:.07em;text-transform:uppercase;color:#ff8a90;background:var(--red-soft);
+    border:1px solid rgba(227,6,19,.35);border-radius:999px;padding:5px 12px;
+  }
+  .tag.grey{color:var(--muted);background:var(--panel-2);border-color:var(--line)}
+  .project h3{margin:18px 0 10px;font-size:clamp(28px,3.4vw,38px);font-weight:900;letter-spacing:-.028em;line-height:1.1}
+  .project .desc{margin:0;color:var(--muted);font-size:17.5px}
+  .project .desc strong{color:var(--text)}
+  .feat{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:11px 22px}
+  .feat li{position:relative;padding-left:26px;color:#cdd4e0;font-size:15.5px;line-height:1.45}
+  .feat li::before{
+    content:"";position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:5px;
+    background:var(--red-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='%23ff2b36' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat;
+  }
+  .stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+  .chip{
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:500;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(11,13,16,.45);
+  }
+  .project-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:30px}
+  .wake{margin:18px 0 0;color:var(--faint);font-size:14px;display:flex;gap:9px;align-items:flex-start}
+  .wake svg{flex:none;margin-top:3px;color:var(--amber)}
+
+  /* mockups */
+  .mock{
+    position:relative;padding:34px 34px 0;display:flex;align-items:flex-end;justify-content:center;
+    background:
+      radial-gradient(480px 300px at 80% 0%,rgba(227,6,19,.14),transparent 65%),
+      linear-gradient(180deg,#12161e,#0d1015);
+    border-left:1px solid var(--line-soft);min-height:100%;
+  }
+  .mock.cool{background:radial-gradient(480px 300px at 15% 0%,rgba(70,110,180,.16),transparent 65%),linear-gradient(180deg,#12161e,#0d1015)}
+  .window{
+    width:100%;max-width:520px;background:#171c25;border:1px solid #2b3342;border-bottom:none;
+    border-radius:16px 16px 0 0;box-shadow:0 -18px 50px rgba(0,0,0,.45);overflow:hidden;
+  }
+  .win-bar{display:flex;align-items:center;gap:7px;padding:11px 15px;background:#12161e;border-bottom:1px solid #232a37}
+  .win-bar i{width:10px;height:10px;border-radius:50%;background:#2c333f;display:block}
+  .win-bar i:first-child{background:var(--red)}
+  .win-bar .url{
+    margin-left:10px;flex:1;background:#0d1015;border:1px solid #232a37;border-radius:7px;
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--faint);padding:4px 11px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .win-body{padding:20px 20px 24px}
+  .bank-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .bank-head .who{font-size:13px;color:var(--faint);font-weight:600}
+  .bank-head .who b{display:block;color:var(--text);font-size:16px}
+  .avatar{width:38px;height:38px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+  .balance{margin-top:18px;background:linear-gradient(135deg,#1d242f,#161b24);border:1px solid #2b3342;border-radius:14px;padding:17px 18px}
+  .balance small{color:var(--faint);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+  .balance .amt{font-size:31px;font-weight:900;letter-spacing:-.02em;line-height:1.2}
+  .balance .amt span{color:var(--faint);font-size:16px;font-weight:700}
+  .balance .iban{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--faint);margin-top:4px}
+  .acct-row{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:11px}
+  .acct{background:#12161e;border:1px solid #232a37;border-radius:12px;padding:13px 15px}
+  .acct small{color:var(--faint);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .acct b{display:block;font-size:18px;font-weight:800;margin-top:2px}
+  .acct .delta{font-size:12.5px;font-weight:700;color:var(--green)}
+  .ledger{margin-top:16px}
+  .ledger h4{margin:0 0 9px;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+  .lrow{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #202632;font-size:14px}
+  .lrow .ic{width:30px;height:30px;border-radius:9px;background:var(--red-soft);display:grid;place-items:center;color:#ff8a90;flex:none}
+  .lrow .ic.g{background:rgba(47,208,140,.12);color:var(--green)}
+  .lrow .lbl{flex:1;min-width:0}
+  .lrow .lbl b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lrow .lbl small{color:var(--faint);font-size:12px}
+  .lrow .val{font-family:"IBM Plex Mono",monospace;font-size:13.5px;font-weight:600}
+  .lrow .val.pos{color:var(--green)}
+
+  /* floor plan */
+  .plan-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+  .plan-head b{font-size:16px}
+  .plan-head span{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--faint)}
+  .floor{
+    position:relative;background:
+      repeating-linear-gradient(0deg,transparent,transparent 35px,rgba(255,255,255,.028) 35px,rgba(255,255,255,.028) 36px),
+      repeating-linear-gradient(90deg,transparent,transparent 35px,rgba(255,255,255,.028) 35px,rgba(255,255,255,.028) 36px),
+      #10141b;
+    border:1px solid #232a37;border-radius:14px;padding:20px 16px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:16px 12px;
+  }
+  .table{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .table .top{
+    width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
+    font-weight:800;font-size:14px;border:1.5px solid #33404f;background:#1a212c;color:#cdd4e0;
+  }
+  .table.round .top{border-radius:50%}
+  .table.booked .top{background:var(--red);border-color:var(--red);color:#fff}
+  .table.soon .top{border-color:var(--amber);color:var(--amber);background:rgba(255,178,36,.08)}
+  .table small{font-size:11px;color:var(--faint);font-weight:600}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:15px;font-size:13px;color:var(--muted);font-weight:600}
+  .legend span{display:inline-flex;align-items:center;gap:8px}
+  .legend i{width:12px;height:12px;border-radius:4px;display:block}
+  .res-row{display:flex;align-items:center;gap:12px;margin-top:15px;background:#12161e;border:1px solid #232a37;border-radius:12px;padding:12px 15px;font-size:14px}
+  .res-row b{flex:1}
+  .pill{font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:4px 11px}
+  .pill.ok{background:rgba(47,208,140,.14);color:var(--green)}
+  .pill.wait{background:rgba(255,178,36,.14);color:var(--amber)}
+
+  /* skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .skill-card{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:26px 24px}
+  .skill-card .ic{
+    width:44px;height:44px;border-radius:12px;background:var(--red-soft);color:#ff8a90;
+    display:grid;place-items:center;margin-bottom:17px;
+  }
+  .skill-card h3{margin:0 0 13px;font-size:18px;font-weight:800;letter-spacing:-.01em}
+  .skill-card ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .skill-card li{color:var(--muted);font-size:15.5px;padding-left:17px;position:relative}
+  .skill-card li::before{content:"";position:absolute;left:0;top:11px;width:7px;height:2px;background:var(--red);border-radius:2px}
+
+  /* languages */
+  .lang-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .lang{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:26px 24px}
+  .lang .code{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--red-bright);letter-spacing:.08em}
+  .lang h3{margin:8px 0 3px;font-size:23px;font-weight:900;letter-spacing:-.02em}
+  .lang p{margin:0;color:var(--muted);font-size:15px}
+  .bar{height:6px;border-radius:99px;background:#232a37;margin-top:19px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--red-bright))}
+
+  /* contact / footer */
+  .cta{
+    position:relative;overflow:hidden;border:1px solid rgba(227,6,19,.4);border-radius:24px;
+    background:radial-gradient(640px 320px at 85% -20%,rgba(227,6,19,.28),transparent 62%),linear-gradient(180deg,#171b23,#101318);
+    padding:56px 48px;text-align:left;
+  }
+  .cta h2{max-width:16em}
+  .cta p{color:var(--muted);font-size:18px;max-width:40em;margin:16px 0 30px}
+  footer{border-top:1px solid var(--line-soft);padding:34px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;color:var(--faint);font-size:14.5px}
+  .foot a{color:var(--muted);font-weight:700;text-decoration:none;padding:8px 2px;display:inline-flex;min-height:36px;align-items:center}
+  .foot a:hover{color:var(--text)}
+  .foot .sp{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:13px}
+
+  /* Content is always visible — no reveal state that can hide sections. */
+  .reveal{opacity:1}
+
+  @media(max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:44px}
+    .project-top{grid-template-columns:1fr}
+    .mock{border-left:none;border-top:1px solid var(--line-soft);padding:30px 22px 0}
+    .skills-grid,.lang-grid{grid-template-columns:1fr 1fr}
+    .about-grid{grid-template-columns:1fr;gap:40px}
+  }
+  @media(max-width:600px){
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    .hero{padding:52px 0 54px}
+    section{padding:60px 0}
+    .feat{grid-template-columns:1fr}
+    .skills-grid,.lang-grid{grid-template-columns:1fr}
+    .project-info{padding:30px 24px 30px}
+    .cta{padding:38px 26px}
+    .hero-cta .btn{flex:1}
+    .code-body{font-size:11.5px;padding:16px 14px 4px;line-height:1.75}
+    .floor{grid-template-columns:repeat(3,1fr)}
+    .table .top{width:48px;height:48px}
+    .foot .sp{margin-left:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Davide Pinna — home">
+      <span class="cross" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 14 14"><path d="M5.5 1h3v4.5H13v3H8.5V13h-3V8.5H1v-3h4.5z" fill="#fff"/></svg>
+      </span>
+      <span>Davide Pinna<small>davidepinna.dev</small></span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#languages">Languages</a>
+    </nav>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/davidep994" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      GitHub
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Based in Zürich, Switzerland</span>
+        <h1>Davide Pinna <span class="role">Java &amp; Spring Boot developer</span></h1>
+        <p class="lead">
+          I build <strong>complete, deployed full-stack applications</strong> — from database design
+          and secure APIs to the Angular interface people actually use. My background is hospitality:
+          years as a barista and café owner taught me how real businesses and customers work.
+          Now I bring that same care to software.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-red" href="#projects">
+            View projects
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/davidep994" target="_blank" rel="noopener">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            github.com/davidep994
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            Zürich, Switzerland
+          </span>
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 3 12l5 6M16 6l5 6-5 6"/></svg>
+            Java 21 · Spring Boot · Angular
+          </span>
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+            Italian · Spanish · English · German (learning)
+          </span>
+        </div>
+      </div>
+
+      <div class="code-card" aria-hidden="true">
+        <div class="code-head"><i></i><i></i><i></i><span>TransferService.java — Helvetia</span></div>
+        <div class="code-body"><span class="c">// Atomic transfer, immutable ledger</span>
+<span class="k">@Transactional</span>
+<span class="k">public</span> <span class="t">Transfer</span> transfer(<span class="t">Request</span> req) {
+  <span class="k">var</span> from = accounts.lock(req.fromIban());
+  <span class="k">var</span> to   = accounts.lock(req.toIban());
+
+  fraud.check(from, req.amount());
+  from.debit(req.amount());
+  to.credit(req.amount());
+
+  ledger.append(<span class="s">"DEBIT"</span>,  from, req.amount());
+  ledger.append(<span class="s">"CREDIT"</span>, to,   req.amount());
+  <span class="k">return</span> transfers.save(req);
+}</div>
+        <div class="hero-stats">
+          <div><b>2</b><small>full-stack projects, live in production</small></div>
+          <div><b>42</b><small>automated tests across both projects</small></div>
+          <div><b>3<em>+1</em></b><small>languages fluent, German in progress</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">01</span><h2>From the café counter to the codebase</h2></div>
+      <div class="rule"></div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>
+            I'm an Italian developer living in <strong>Zürich</strong>. Before software, I spent years in
+            hospitality — as an experienced barista, and as the owner of my own café with patisserie
+            in Tenerife. Running a business taught me what software has to do in the real world:
+            be reliable at the busiest hour, never lose track of money or bookings, and stay simple
+            for the person using it.
+          </p>
+          <p>
+            I completed the <strong>Hack a Boss software programming bootcamp</strong> (Java, object-oriented
+            programming and Spring Boot) and have been building ever since — not exercises, but complete
+            products: designed, tested, containerised and deployed, with the code open on GitHub.
+            My two projects below are live right now; you can open them and try them.
+          </p>
+          <p>
+            I currently work in Zürich while I keep growing as a developer and study German every day.
+            I'm looking for the team where hospitality-grade care for customers meets serious engineering.
+          </p>
+        </div>
+        <div class="journey reveal">
+          <div class="step">
+            <span class="yr">IT · ES</span>
+            <div>
+              <h3>Hospitality, from the ground up</h3>
+              <p>Barista and café professional in Italy and Tenerife — including running my own café. Service, operations, cash, customers: the full picture of a real business.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="yr">CODE</span>
+            <div>
+              <h3>Hack a Boss bootcamp</h3>
+              <p>Intensive training in Java, OOP and Spring Boot — then straight into building complete applications end to end.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="yr">CH</span>
+            <div>
+              <h3>Zürich, building in public</h3>
+              <p>Now based in Zürich, working locally, learning German daily, and shipping deployed projects — a digital bank and a restaurant reservation system.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">02</span><h2>Projects</h2></div>
+      <p class="sec-sub reveal">Both projects are complete products, not demos of a single feature: secure APIs, real databases, tests, CI and a live deployment you can open today.</p>
+
+      <!-- HELVETIA -->
+      <article class="project reveal">
+        <div class="project-top">
+          <div class="project-info">
+            <span class="tag">Featured project</span>
+            <h3>Helvetia Digital Banking</h3>
+            <p class="desc">
+              A fictional Swiss digital bank, built full-stack. Customers open <strong>CHF and EUR accounts
+              with real Swiss IBAN generation</strong>, move money with atomic transfers recorded in an
+              <strong>immutable double-entry ledger</strong>, exchange currency, schedule standing orders and
+              download statements — all behind JWT authentication, with anti-fraud rules watching every payment.
+            </p>
+            <ul class="feat">
+              <li>CHF/EUR accounts, Swiss IBAN (mod-97) generation</li>
+              <li>Atomic transfers, immutable double-entry ledger</li>
+              <li>Idempotency &amp; concurrency handling</li>
+              <li>JWT authentication, Spring Security</li>
+              <li>Currency exchange with fee preview</li>
+              <li>Standing orders &amp; interest</li>
+              <li>Anti-fraud rules on payments</li>
+              <li>CSV statements, Angular dashboard</li>
+              <li>31 automated tests, CI on every push</li>
+              <li>Docker, deployed on Render + Neon PostgreSQL</li>
+            </ul>
+            <div class="stack">
+              <span class="chip">Java 21</span><span class="chip">Spring Boot</span><span class="chip">Angular</span>
+              <span class="chip">PostgreSQL</span><span class="chip">Flyway</span><span class="chip">JWT</span>
+              <span class="chip">Docker</span><span class="chip">GitHub Actions</span>
+            </div>
+            <div class="project-actions">
+              <a class="btn btn-red" href="https://helvetia.davidepinna.dev" target="_blank" rel="noopener">
+                Live demo
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="https://api.davidepinna.dev/swagger-ui.html" target="_blank" rel="noopener">API docs</a>
+              <a class="btn btn-ghost" href="https://github.com/davidep994/helvetia-core-banking-api" target="_blank" rel="noopener">View code</a>
+            </div>
+            <p class="wake">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+              <span>Fictional bank, fictional data — one-click demo users are on the login page. The free-tier backend may take about a minute to wake on first load.</span>
+            </p>
+          </div>
+
+          <div class="mock" aria-hidden="true">
+            <div class="window">
+              <div class="win-bar"><i></i><i></i><i></i><span class="url">helvetia.davidepinna.dev</span></div>
+              <div class="win-body">
+                <div class="bank-head">
+                  <div class="who">Good morning<b>Anna Keller</b></div>
+                  <div class="avatar">AK</div>
+                </div>
+                <div class="balance">
+                  <small>Total balance</small>
+                  <div class="amt">CHF 12'480<span>.55</span></div>
+                  <div class="iban">CH93 0076 2011 6238 5295 7</div>
+                </div>
+                <div class="acct-row">
+                  <div class="acct"><small>CHF account</small><b>9'860.20</b><span class="delta">▲ interest credited</span></div>
+                  <div class="acct"><small>EUR account</small><b>2'745.10</b><span class="delta">▲ FX received</span></div>
+                </div>
+                <div class="ledger">
+                  <h4>Recent activity</h4>
+                  <div class="lrow">
+                    <span class="ic g"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13m0 0 5-5m-5 5-5-5"/></svg></span>
+                    <span class="lbl"><b>Salary — transfer received</b><small>Ledger entry · immutable</small></span>
+                    <span class="val pos">+4'200.00</span>
+                  </div>
+                  <div class="lrow">
+                    <span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13m0 0-4-4m4 4-4 4M20 16H7m0 0 4 4m-4-4 4-4"/></svg></span>
+                    <span class="lbl"><b>Exchange CHF → EUR</b><small>Fee previewed before confirm</small></span>
+                    <span class="val">−500.00</span>
+                  </div>
+                  <div class="lrow">
+                    <span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg></span>
+                    <span class="lbl"><b>Standing order — rent</b><small>Runs monthly · idempotent</small></span>
+                    <span class="val">−1'450.00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- RESTAURANT -->
+      <article class="project reveal">
+        <div class="project-top">
+          <div class="project-info">
+            <span class="tag grey">Full-stack · Hospitality</span>
+            <h3>Restaurant Reservation</h3>
+            <p class="desc">
+              A reservation system built by someone who has worked the floor. Staff manage tables on a
+              <strong>visual floor plan</strong>, the system checks availability against opening hours and
+              <strong>prevents double bookings</strong>, and every reservation moves through clear statuses —
+              with search, filters and statistics for the team.
+            </p>
+            <ul class="feat">
+              <li>Table management, visual floor plan</li>
+              <li>Availability checks, double-booking prevention</li>
+              <li>Opening-hours rules</li>
+              <li>Reservation statuses &amp; workflow</li>
+              <li>Search, filters &amp; statistics</li>
+              <li>Spring Security, Flyway migrations</li>
+              <li>Swagger / OpenAPI documentation</li>
+              <li>11 tests, CI, Docker, Angular frontend</li>
+            </ul>
+            <div class="stack">
+              <span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Angular</span>
+              <span class="chip">PostgreSQL</span><span class="chip">Flyway</span><span class="chip">Swagger</span>
+              <span class="chip">Docker</span><span class="chip">GitHub Actions</span>
+            </div>
+            <div class="project-actions">
+              <a class="btn btn-red" href="https://restaurant-reservation-api-1-zex5.onrender.com" target="_blank" rel="noopener">
+                Live demo
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/davidep994/restaurant-reservation-api" target="_blank" rel="noopener">View code</a>
+            </div>
+            <p class="wake">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+              <span>Free-tier hosting: the backend may take about a minute to wake on first load.</span>
+            </p>
+          </div>
+
+          <div class="mock cool" aria-hidden="true">
+            <div class="window">
+              <div class="win-bar"><i></i><i></i><i></i><span class="url">restaurant-reservation · floor plan</span></div>
+              <div class="win-body">
+                <div class="plan-head"><b>Floor plan — tonight</b><span>19:30 · service</span></div>
+                <div class="floor">
+                  <div class="table booked"><span class="top">T1</span><small>4 guests</small></div>
+                  <div class="table round"><span class="top">T2</span><small>free</small></div>
+                  <div class="table soon"><span class="top">T3</span><small>20:00</small></div>
+                  <div class="table booked"><span class="top">T4</span><small>2 guests</small></div>
+                  <div class="table"><span class="top">T5</span><small>free</small></div>
+                  <div class="table booked round"><span class="top">T6</span><small>6 guests</small></div>
+                  <div class="table soon"><span class="top">T7</span><small>20:15</small></div>
+                  <div class="table"><span class="top">T8</span><small>free</small></div>
+                </div>
+                <div class="legend">
+                  <span><i style="background:#e30613"></i>Seated</span>
+                  <span><i style="background:rgba(255,178,36,.25);border:1.5px solid #ffb224"></i>Arriving soon</span>
+                  <span><i style="background:#1a212c;border:1.5px solid #33404f"></i>Available</span>
+                </div>
+                <div class="res-row"><b>Table T3 · 4 guests · 20:00</b><span class="pill ok">Confirmed</span></div>
+                <div class="res-row"><b>Table T7 · 2 guests · 20:15</b><span class="pill wait">Pending</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">03</span><h2>Skills</h2></div>
+      <p class="sec-sub reveal">The stack behind the projects above — used in production deployments, with tests and CI, not just tutorials.</p>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div>
+          <h3>Backend</h3>
+          <ul>
+            <li>Java 21</li>
+            <li>Spring Boot</li>
+            <li>Spring Security</li>
+            <li>REST APIs</li>
+            <li>JPA / Hibernate</li>
+          </ul>
+        </div>
+        <div class="skill-card reveal">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 15l-2 2 2 2M13 15l2 2-2 2"/></svg></div>
+          <h3>Frontend</h3>
+          <ul>
+            <li>Angular</li>
+            <li>TypeScript</li>
+            <li>HTML &amp; CSS</li>
+            <li>Responsive UI</li>
+          </ul>
+        </div>
+        <div class="skill-card reveal">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+          <h3>Data &amp; DevOps</h3>
+          <ul>
+            <li>PostgreSQL</li>
+            <li>Flyway migrations</li>
+            <li>Docker</li>
+            <li>Git &amp; GitHub</li>
+            <li>GitHub Actions CI</li>
+            <li>Render / Neon deployment</li>
+          </ul>
+        </div>
+        <div class="skill-card reveal">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></div>
+          <h3>Quality</h3>
+          <ul>
+            <li>JUnit &amp; Mockito</li>
+            <li>Swagger / OpenAPI</li>
+            <li>JWT authentication</li>
+            <li>Idempotency &amp; concurrency</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGUAGES -->
+  <section id="languages" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">04</span><h2>Languages</h2></div>
+      <p class="sec-sub reveal">Three languages fluent from life and work across Italy, Spain and international teams — and German, studied every day here in Zürich.</p>
+      <div class="lang-grid">
+        <div class="lang reveal">
+          <span class="code">IT</span>
+          <h3>Italian</h3>
+          <p>Native</p>
+          <div class="bar" role="img" aria-label="Italian: native"><i style="width:100%"></i></div>
+        </div>
+        <div class="lang reveal">
+          <span class="code">ES</span>
+          <h3>Spanish</h3>
+          <p>Fluent — 14 years in Tenerife</p>
+          <div class="bar" role="img" aria-label="Spanish: fluent"><i style="width:95%"></i></div>
+        </div>
+        <div class="lang reveal">
+          <span class="code">EN</span>
+          <h3>English</h3>
+          <p>Fluent — work &amp; code</p>
+          <div class="bar" role="img" aria-label="English: fluent"><i style="width:92%"></i></div>
+        </div>
+        <div class="lang reveal">
+          <span class="code">DE</span>
+          <h3>German</h3>
+          <p>A1 — learning, studying daily</p>
+          <div class="bar" role="img" aria-label="German: A1, currently learning"><i style="width:22%"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section style="padding-top:10px">
+    <div class="wrap">
+      <div class="cta reveal">
+        <h2>Let's build something reliable.</h2>
+        <p>
+          The best way to see how I work is to open the projects: try the live demos,
+          read the code, check the tests. Everything is on GitHub — and I'm in Zürich,
+          ready to talk.
+        </p>
+        <div class="hero-cta" style="margin-top:0">
+          <a class="btn btn-red" href="https://github.com/davidep994" target="_blank" rel="noopener">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            github.com/davidep994
+          </a>
+          <a class="btn btn-ghost" href="https://helvetia.davidepinna.dev" target="_blank" rel="noopener">Try Helvetia live</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> Davide Pinna · Zürich, Switzerland</span>
+    <a href="https://github.com/davidep994" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://helvetia.davidepinna.dev" target="_blank" rel="noopener">Helvetia demo</a>
+    <a href="https://restaurant-reservation-api-1-zex5.onrender.com" target="_blank" rel="noopener">Restaurant demo</a>
+    <span class="sp">davidepinna.dev</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
