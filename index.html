@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="Davide Pinna — Java & Spring Boot developer based in Zürich. Full-stack projects: Helvetia Digital Banking, RechnungPilot Swiss QR-Rechnung manager and Restaurant Reservation, live and open on GitHub." />
+<meta name="description" content="Davide Pinna — Java & Spring Boot developer based in Zürich. Full-stack projects: Helvetia Digital Banking, RechnungPilot, Extracta Swiss invoice AI intake and Restaurant Reservation, live and open on GitHub." />
 <meta property="og:title" content="Davide Pinna — Java & Spring Boot Developer, Zürich" />
 <meta property="og:description" content="Complete, deployed full-stack projects built with Java 21, Spring Boot, Angular and PostgreSQL." />
 <meta property="og:type" content="website" />
@@ -96,8 +96,8 @@
   <span class="k">return</span> transfers.save(req);
 }</div>
         <div class="hero-stats">
-          <div><b>3</b><small>full-stack projects, live in production</small></div>
-          <div><b>70</b><small>automated tests across all projects</small></div>
+          <div><b>4</b><small>full-stack projects, live in production</small></div>
+          <div><b>87</b><small>automated tests across all projects</small></div>
           <div><b>3<em>+1</em></b><small>languages fluent, German in progress</small></div>
         </div>
       </div>
@@ -148,7 +148,7 @@
             <span class="yr">CH</span>
             <div>
               <h3>Zürich, building in public</h3>
-              <p>Now based in Zürich, working locally, learning German daily, and shipping deployed projects — a digital bank, a Swiss QR-Rechnung manager and a restaurant reservation system.</p>
+              <p>Now based in Zürich, working locally, learning German daily, and shipping deployed projects — a digital bank, a Swiss QR-Rechnung manager, an AI invoice intake and a restaurant reservation system.</p>
             </div>
           </div>
         </div>
@@ -160,7 +160,7 @@
   <section id="projects" style="padding-top:20px">
     <div class="wrap">
       <div class="sec-head reveal"><span class="sec-num">02</span><h2>Projects</h2></div>
-      <p class="sec-sub reveal">All three projects are complete products, not demos of a single feature: secure APIs, real databases, tests, CI and a live deployment you can open today.</p>
+      <p class="sec-sub reveal">All four projects are complete products, not demos of a single feature: secure APIs, real databases, tests, CI and a live deployment you can open today.</p>
 
       <!-- HELVETIA -->
       <article class="project reveal">
@@ -319,6 +319,60 @@
                     <span class="lbl"><b>camt.054 reconciliation</b><small>Matched by QRR reference</small></span>
                     <span class="val">auto</span>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXTRACTA -->
+      <article class="project reveal">
+        <div class="project-top">
+          <div class="project-info">
+            <span class="tag">AI · Swiss invoices</span>
+            <h3>Extracta</h3>
+            <p class="desc">
+              A Swiss invoice AI intake built around one rule: <strong>AI extracts, rules validate, humans approve.</strong>
+              PDFs are deduplicated by SHA-256, processed asynchronously with Spring AI and Ollama, then checked
+              deterministically for <strong>MWST, totals, IBAN, QR-IBAN, QRR and SCOR</strong> before a person reviews,
+              corrects and exports them.
+            </p>
+            <ul class="feat">
+              <li>Multi-tenant companies, roles, JWT and audit log</li>
+              <li>Secure PDF intake, SHA-256 deduplication</li>
+              <li>Async extraction, retry and stuck-document recovery</li>
+              <li>Swiss validation score with persisted issues</li>
+              <li>Human review queue and tracked corrections</li>
+              <li>JSON, CSV and RechnungPilot export</li>
+              <li>Synthetic extraction regression dataset</li>
+              <li>17 automated tests, CI on every push</li>
+              <li>Angular dashboard, deployed on Cloudflare + Render</li>
+            </ul>
+            <div class="stack">
+              <span class="chip">Java 21</span><span class="chip">Spring Boot</span><span class="chip">Spring AI</span>
+              <span class="chip">Ollama</span><span class="chip">Angular</span><span class="chip">PostgreSQL</span>
+              <span class="chip">Flyway</span><span class="chip">JWT</span><span class="chip">Docker</span>
+            </div>
+            <div class="project-actions">
+              <a class="btn btn-red" href="https://extracta.davidepinna.dev" target="_blank" rel="noopener">Live demo</a>
+              <a class="btn btn-ghost" href="https://github.com/davidep994/Extracta.io" target="_blank" rel="noopener">View code</a>
+            </div>
+            <p class="wake"><span>Demo login is pre-filled. The hosted demo uses synthetic data and a deterministic demo extractor; the full local setup runs Spring AI with Ollama.</span></p>
+          </div>
+          <div class="mock" aria-hidden="true">
+            <div class="window">
+              <div class="win-bar"><i></i><i></i><i></i><span class="url">extracta.davidepinna.dev</span></div>
+              <div class="win-body">
+                <div class="bank-head"><div class="who">Needs review<b>Café Limmat GmbH</b></div><div class="avatar">E</div></div>
+                <div class="balance"><small>Supplier AG · Invoice 2027-0001</small><div class="amt">CHF 216<span>.20</span></div><div class="iban">Validation score 100 · VALID</div></div>
+                <div class="acct-row">
+                  <div class="acct"><small>MWST 8.1%</small><b>16.20</b><span class="delta">deterministic check</span></div>
+                  <div class="acct"><small>Human review</small><b>Approve</b><span class="delta">AI never approves alone</span></div>
+                </div>
+                <div class="ledger"><h4>Pipeline</h4>
+                  <div class="lrow"><span class="lbl"><b>PDF intake</b><small>SHA-256 deduplication</small></span><span class="val pos">done</span></div>
+                  <div class="lrow"><span class="lbl"><b>Swiss validation</b><small>IBAN · MWST · totals</small></span><span class="val">100</span></div>
                 </div>
               </div>
             </div>
@@ -514,6 +568,7 @@
     <a href="https://github.com/davidep994" target="_blank" rel="noopener">GitHub</a>
     <a href="https://helvetia.davidepinna.dev" target="_blank" rel="noopener">Helvetia demo</a>
     <a href="https://invoices.davidepinna.dev" target="_blank" rel="noopener">RechnungPilot demo</a>
+    <a href="https://extracta.davidepinna.dev" target="_blank" rel="noopener">Extracta demo</a>
     <a href="https://restaurant.davidepinna.dev" target="_blank" rel="noopener">Restaurant demo</a>
     <span class="sp">davidepinna.dev</span>
   </div>
