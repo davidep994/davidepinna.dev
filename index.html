@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="Davide Pinna — Java & Spring Boot developer based in Zürich. Full-stack projects: Helvetia Digital Banking and Restaurant Reservation, live and open on GitHub." />
+<meta name="description" content="Davide Pinna — Java & Spring Boot developer based in Zürich. Full-stack projects: Helvetia Digital Banking, RechnungPilot Swiss QR-Rechnung manager and Restaurant Reservation, live and open on GitHub." />
 <meta property="og:title" content="Davide Pinna — Java & Spring Boot Developer, Zürich" />
 <meta property="og:description" content="Complete, deployed full-stack projects built with Java 21, Spring Boot, Angular and PostgreSQL." />
 <meta property="og:type" content="website" />
@@ -405,8 +405,8 @@
   <span class="k">return</span> transfers.save(req);
 }</div>
         <div class="hero-stats">
-          <div><b>2</b><small>full-stack projects, live in production</small></div>
-          <div><b>43</b><small>automated tests across both projects</small></div>
+          <div><b>3</b><small>full-stack projects, live in production</small></div>
+          <div><b>70</b><small>automated tests across all projects</small></div>
           <div><b>3<em>+1</em></b><small>languages fluent, German in progress</small></div>
         </div>
       </div>
@@ -431,7 +431,7 @@
             I completed the <strong>Hack a Boss software programming bootcamp</strong> (Java, object-oriented
             programming and Spring Boot) and have been building ever since — not exercises, but complete
             products: designed, tested, containerised and deployed, with the code open on GitHub.
-            My two projects below are live right now; you can open them and try them.
+            My projects below are live right now; you can open them and try them.
           </p>
           <p>
             I currently work in Zürich while I keep growing as a developer and study German every day.
@@ -457,7 +457,7 @@
             <span class="yr">CH</span>
             <div>
               <h3>Zürich, building in public</h3>
-              <p>Now based in Zürich, working locally, learning German daily, and shipping deployed projects — a digital bank and a restaurant reservation system.</p>
+              <p>Now based in Zürich, working locally, learning German daily, and shipping deployed projects — a digital bank, a Swiss QR-Rechnung manager and a restaurant reservation system.</p>
             </div>
           </div>
         </div>
@@ -469,7 +469,7 @@
   <section id="projects" style="padding-top:20px">
     <div class="wrap">
       <div class="sec-head reveal"><span class="sec-num">02</span><h2>Projects</h2></div>
-      <p class="sec-sub reveal">Both projects are complete products, not demos of a single feature: secure APIs, real databases, tests, CI and a live deployment you can open today.</p>
+      <p class="sec-sub reveal">All three projects are complete products, not demos of a single feature: secure APIs, real databases, tests, CI and a live deployment you can open today.</p>
 
       <!-- HELVETIA -->
       <article class="project reveal">
@@ -549,6 +549,84 @@
                     <span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg></span>
                     <span class="lbl"><b>Standing order — rent</b><small>Runs monthly · idempotent</small></span>
                     <span class="val">−1'450.00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- RECHNUNGPILOT -->
+      <article class="project reveal">
+        <div class="project-top">
+          <div class="project-info">
+            <span class="tag">Swiss fintech</span>
+            <h3>RechnungPilot</h3>
+            <p class="desc">
+              A Swiss QR-Rechnung manager for small businesses and cafés. Companies create invoices with
+              <strong>MWST at 8.1%, 2.6% and 3.8%</strong>, generate a professional A4 PDF with the
+              <strong>Empfangsschein and Zahlteil to SIX measurements</strong>, track due dates and Mahnung reminders,
+              and reconcile incoming payments automatically from <strong>bank camt.054 files</strong>.
+            </p>
+            <ul class="feat">
+              <li>Multi-tenant companies, JWT, tenant isolation</li>
+              <li>IBAN and QR-IBAN validation, QRR and SCOR references</li>
+              <li>SPC QR payload per SIX guidelines, Swiss-cross QR code</li>
+              <li>A4 invoice PDF with QR-Rechnung payment part</li>
+              <li>Invoice numbering only on send, controlled states</li>
+              <li>Overdue job, Mahnung 1/2/3 with fees</li>
+              <li>Partial payments with remaining balance</li>
+              <li>camt.054 import, idempotent reconciliation</li>
+              <li>27 automated tests, CI on every push</li>
+              <li>Angular dashboard, deployed on Cloudflare + Render</li>
+            </ul>
+            <div class="stack">
+              <span class="chip">Java 21</span><span class="chip">Spring Boot</span><span class="chip">Angular</span>
+              <span class="chip">PostgreSQL</span><span class="chip">Flyway</span><span class="chip">JWT</span>
+              <span class="chip">QR-Rechnung</span><span class="chip">camt.054</span><span class="chip">Docker</span>
+            </div>
+            <div class="project-actions">
+              <a class="btn btn-red" href="https://invoices.davidepinna.dev" target="_blank" rel="noopener">
+                Live demo
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/davidep994/rechnungpilot-qr-invoice-manager" target="_blank" rel="noopener">View code</a>
+            </div>
+            <p class="wake">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+              <span>Demo account is pre-filled on the login page. The free-tier backend may take about a minute to wake on first load.</span>
+            </p>
+          </div>
+
+          <div class="mock" aria-hidden="true">
+            <div class="window">
+              <div class="win-bar"><i></i><i></i><i></i><span class="url">invoices.davidepinna.dev</span></div>
+              <div class="win-body">
+                <div class="bank-head">
+                  <div class="who">QR-IBAN · QRR<b>Cafe Limmat GmbH</b></div>
+                  <div class="avatar">+</div>
+                </div>
+                <div class="balance">
+                  <small>Open amount</small>
+                  <div class="amt">CHF 207<span>.50</span></div>
+                  <div class="iban">Invoice 2027-0001 · Anna Muster</div>
+                </div>
+                <div class="acct-row">
+                  <div class="acct"><small>MWST 8.1%</small><b>10.94</b><span class="delta">Kaffeeservice</span></div>
+                  <div class="acct"><small>MWST 2.6%</small><b>1.56</b><span class="delta">Gipfeli take-away</span></div>
+                </div>
+                <div class="ledger">
+                  <h4>QR-Rechnung</h4>
+                  <div class="lrow">
+                    <span class="ic g"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM20 14v.01M14 20v.01M20 20v.01"/></svg></span>
+                    <span class="lbl"><b>Empfangsschein + Zahlteil</b><small>SIX measurements · Swiss cross</small></span>
+                    <span class="val pos">PDF</span>
+                  </div>
+                  <div class="lrow">
+                    <span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg></span>
+                    <span class="lbl"><b>camt.054 reconciliation</b><small>Matched by QRR reference</small></span>
+                    <span class="val">auto</span>
                   </div>
                 </div>
               </div>
@@ -744,6 +822,7 @@
     <span>© <span id="year">2026</span> Davide Pinna · Zürich, Switzerland</span>
     <a href="https://github.com/davidep994" target="_blank" rel="noopener">GitHub</a>
     <a href="https://helvetia.davidepinna.dev" target="_blank" rel="noopener">Helvetia demo</a>
+    <a href="https://invoices.davidepinna.dev" target="_blank" rel="noopener">RechnungPilot demo</a>
     <a href="https://restaurant.davidepinna.dev" target="_blank" rel="noopener">Restaurant demo</a>
     <span class="sp">davidepinna.dev</span>
   </div>
